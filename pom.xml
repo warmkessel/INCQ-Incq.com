@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.incq</groupId>
+  <artifactId>incq.com</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <gcp.projectId>incq-397620</gcp.projectId>
+  </properties>
+  <build><plugins>
+    <plugin>
+      <groupId>org.codehaus.mojo</groupId>
+      <artifactId>exec-maven-plugin</artifactId>
+      <version>3.5.0</version>
+      <configuration>
+        <executable>gcloud</executable>
+        <arguments>
+          <argument>app</argument><argument>deploy</argument>
+          <argument>${project.basedir}/src/main/appengine/app.yaml</argument>
+          <argument>--project=${gcp.projectId}</argument>
+          <argument>--promote</argument>
+        </arguments>
+      </configuration>
+    </plugin>
+  </plugins></build>
+</project>

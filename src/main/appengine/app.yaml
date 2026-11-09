@@ -1,0 +1,35 @@
+service: default
+runtime: python313
+handlers:
+  - url: /css/(.*)
+    static_files: css/\1
+    upload: css/.*
+    secure: always
+  - url: /js/(.*)
+    static_files: js/\1
+    upload: js/.*
+    secure: always
+  - url: /assets/(.*)
+    static_files: assets/\1
+    upload: assets/.*
+    secure: always
+  - url: /parkhopper/?
+    static_files: parkhopper.html
+    upload: parkhopper.html
+    secure: always
+  - url: /purchase/?
+    static_files: purchase.html
+    upload: purchase.html
+    secure: always
+  - url: /contact/?
+    static_files: contact.html
+    upload: contact.html
+    secure: always
+  - url: /privacy/?
+    static_files: privacy.html
+    upload: privacy.html
+    secure: always
+  - url: /.*
+    static_files: index.html
+    upload: index.html
+    secure: always
