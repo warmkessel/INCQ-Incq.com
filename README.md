@@ -46,6 +46,12 @@ In Google Cloud Console > App Engine > Settings > Custom Domains, verify ownersh
 ## Local preview
 From `src/main/appengine`, run `python3 -m http.server 8080`, then open http://localhost:8080/ (local links to `/parkhopper` use App Engine's routing, so preview individual `.html` pages directly or use a local rewrite server).
 
+## Tests
+
+Run `mvn test` from this directory with Python 3 on your PATH. The suite checks
+App Engine's static routes and the files referenced by the site. Use
+`-DskipTests` to skip it.
+
 ## Architecture
 All content is static HTML/CSS/JS. App Engine static handlers serve assets without a running Flask/Java process. The Python runtime is declared only as an App Engine deployment runtime. Contact forms open the visitor's mail application; no submissions are stored or sent server-side. To accept submissions directly, add a backend or hosted form service with spam protection.
 

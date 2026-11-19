@@ -8,12 +8,34 @@
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <gcp.projectId>incq-397620</gcp.projectId>
+    <skipTests>false</skipTests>
   </properties>
   <build><plugins>
     <plugin>
       <groupId>org.codehaus.mojo</groupId>
       <artifactId>exec-maven-plugin</artifactId>
       <version>3.5.0</version>
+      <executions>
+        <execution>
+          <id>site-tests</id>
+          <phase>test</phase>
+          <goals><goal>exec</goal></goals>
+          <configuration>
+            <skip>${skipTests}</skip>
+            <executable>python3</executable>
+            <workingDirectory>${project.basedir}</workingDirectory>
+            <arguments combine.self="override">
+              <argument>-B</argument>
+              <argument>-m</argument>
+              <argument>unittest</argument>
+              <argument>discover</argument>
+              <argument>-s</argument>
+              <argument>tests</argument>
+              <argument>-v</argument>
+            </arguments>
+          </configuration>
+        </execution>
+      </executions>
       <configuration>
         <executable>gcloud</executable>
         <arguments>
