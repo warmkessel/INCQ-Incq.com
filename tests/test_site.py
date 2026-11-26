@@ -12,6 +12,8 @@ PAGES = {
     "/parkhopper": "parkhopper.html",
     "/purchase": "purchase.html",
     "/contact": "contact.html",
+    "/support": "support.html",
+    "/message-received": "message-received.html",
     "/privacy": "privacy.html",
 }
 
@@ -21,11 +23,14 @@ class Page(HTMLParser):
         super().__init__()
         self.ids = set()
         self.references = []
+        self.forms = []
         self.feed(path.read_text(encoding="utf-8"))
         self.close()
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
+        if tag == "form":
+            self.forms.append((attributes.get("method"), attributes.get("action")))
         if "id" in attributes:
             self.ids.add(attributes["id"])
         for name in ("href", "src", "data-image"):
@@ -73,11 +78,35 @@ class SiteTests(unittest.TestCase):
                         if resolved.fragment:
                             self.assertIn(resolved.fragment, self.pages[resolved.path].ids)
                         continue
+                    if resolved.path == "/forms/captcha":
+                        self.assertIn(resolved.query, ("form=contact", "form=support", "form=purchase"))
+                        continue
                     self.assertTrue((SITE / resolved.path.lstrip("/")).is_file())
                     target, handler = self.handler_for(resolved.path)
                     self.assertEqual(target, resolved.path.lstrip("/"))
                     self.assertEqual(handler["secure"], "always")
                     self.assertIsNotNone(re.fullmatch(handler["upload"], target))
+
+    def test_public_forms_post_to_captcha_protected_routes(self):
+        for name in ("contact", "support", "purchase"):
+            page = self.pages[f"/{name}"]
+            self.assertEqual(page.forms, [("post", f"/forms/{name}")])
+            self.assertIn(f"/forms/captcha?form={name}", page.references)
+            self.assertFalse(any(link.startswith("mailto:") for link in page.references))
+        self.assertIn("https://parkhopper.incq.com/", self.pages["/support"].references)
+
+    def test_us_shipping_defaults_to_a_state_list_and_international_region_starts_disabled(self):
+        purchase = (SITE / "purchase.html").read_text(encoding="utf-8")
+        self.assertIn("<legend>Shipping address</legend>", purchase)
+        self.assertNotIn("Shipping address (optional)", purchase)
+        self.assertIn('<option value="US" selected>', purchase)
+        selector = re.search(r'<select id="shippingState"[^>]*>(.*?)</select>', purchase)
+        self.assertIsNotNone(selector)
+        options = re.findall(r'<option value="([A-Z]{2})">', selector.group(1))
+        self.assertEqual(len(options), 51)
+        self.assertEqual(len(set(options)), 51)
+        self.assertTrue({"CA", "NY", "DC"}.issubset(options))
+        self.assertRegex(purchase, r'<input id="shippingRegion"[^>]*name="shippingRegion"[^>]*disabled>')
 
     def test_theme_gallery_script_images_are_served(self):
         script = (SITE / "js" / "site.js").read_text(encoding="utf-8")

@@ -25,6 +25,14 @@ handlers:
     static_files: contact.html
     upload: contact.html
     secure: always
+  - url: /support/?
+    static_files: support.html
+    upload: support.html
+    secure: always
+  - url: /message-received/?
+    static_files: message-received.html
+    upload: message-received.html
+    secure: always
   - url: /privacy/?
     static_files: privacy.html
     upload: privacy.html
