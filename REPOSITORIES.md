@@ -6,6 +6,7 @@
 | ParkHopperGit | INCQ/ParkHopper | ParkHopper application, installer, product web service, and product assets |
 | PoolCue | INCQ/PoolCue | PoolCue model designs |
 | Incq.com | INCQ/Incq.com | Shared website, admin, and App Engine dispatch |
+| INCQ-Media | warmkessel/INCQ-Media | Brand originals and ParkHopper source artwork and 3D models |
 
 The Incq.com checkout contains the committed history of the `incq.com/` subtree from ParkHopper's main branch. Its current site is the static App Engine default service. The existing ParkHopper dispatch file routes `www.incq.com/admin`, its subpaths, and its assets to the ParkHopper service. Flight also ships its own dispatch file. Manage the complete dispatch configuration from this checkout once routing ownership moves here.
 
