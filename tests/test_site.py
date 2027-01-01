@@ -13,6 +13,7 @@ PAGES = {
     "/purchase": "purchase.html",
     "/contact": "contact.html",
     "/support": "support.html",
+    "/register": "register.html",
     "/message-received": "message-received.html",
     "/privacy": "privacy.html",
 }

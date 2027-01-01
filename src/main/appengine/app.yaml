@@ -25,6 +25,10 @@ handlers:
     static_files: contact.html
     upload: contact.html
     secure: always
+  - url: /register/?
+    static_files: register.html
+    upload: register.html
+    secure: always
   - url: /support/?
     static_files: support.html
     upload: support.html

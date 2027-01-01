@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://camp.incq.com; base-uri 'none'; form-action 'none'">
+<title>Register your Camp device | INCQ</title>
+<link rel="icon" href="/assets/incq-favicon.ico">
+<link rel="stylesheet" href="/css/register.css">
+<script src="/js/register.js" defer></script>
+</head>
+<body>
+<header><a href="/"><img src="/assets/incq-footer-logo.png" width="118" alt="INCQ"></a></header>
+<main>
+<section>
+<p class="eyebrow">INCQ CAMP</p>
+<h1>Register your device</h1>
+<p id="device"></p>
+<p id="status" role="status" tabindex="-1">Open Settings → Support → Registration on your Camp device and scan the QR code.</p>
+<noscript>Enable JavaScript to register.</noscript>
+</section>
+<form hidden method="post">
+<fieldset><legend>Contact information</legend>
+<label>First name<input name="firstName" autocomplete="given-name" required maxlength="120"></label>
+<label>Last name<input name="lastName" autocomplete="family-name" required maxlength="120"></label>
+<label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+<label>Phone (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="120"></label>
+</fieldset>
+<details><summary>Mailing address (optional)</summary>
+<fieldset>
+<label class="wide">Street address<input name="street" autocomplete="address-line1" maxlength="120"></label>
+<label>Apartment or unit<input name="unit" autocomplete="address-line2" maxlength="120"></label>
+<label>City<input name="city" autocomplete="address-level2" maxlength="120"></label>
+<label>State or province<input name="region" autocomplete="address-level1" maxlength="120"></label>
+<label>Postal code<input name="postal" autocomplete="postal-code" maxlength="120"></label>
+<label>Country<input name="country" autocomplete="country-name" maxlength="120"></label>
+</fieldset></details>
+<details><summary>Purchase details (optional)</summary>
+<fieldset>
+<label>Purchase date<input name="purchaseDate" type="date"></label>
+<label>Purchased from<select name="seller"><option value="">Select a seller</option><option value="incq">INCQ.com</option><option value="dealer">Authorized dealer</option><option value="other">Other</option></select></label>
+</fieldset></details>
+<label class="check"><input type="checkbox" name="privacy" value="yes" required><span>I acknowledge the <a href="/privacy" target="_blank" rel="noopener">privacy notice</a>.</span></label>
+<label class="check"><input type="checkbox" name="news" value="yes">Send me INCQ product news and offers (optional).</label>
+<button type="submit">Register product</button>
+</form>
+<footer>Need help? <a href="/support">Contact INCQ support</a></footer>
+</main></body></html>

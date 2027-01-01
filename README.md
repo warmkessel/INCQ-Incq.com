@@ -61,3 +61,11 @@ All content is static HTML/CSS/JS. App Engine static handlers serve assets witho
 The INCQ brand logo is included in `src/main/appengine/assets/` as `incq-header-transparent.png`, `incq-footer-logo.png`, and favicon/touch icons. The website uses a midnight navy, antique gold, and ivory palette; Georgia display headings and clean sans-serif body type. Customer-facing copy avoids Raspberry Pi and resolution specifications. The Classic, Haunted Mansion, and Mickey theme descriptions are included on the home and product pages.
 
 **Eclipse Maven Goals:** `clean package exec:exec -Dgcp.projectId=incq-397620` (deploys to the `default` App Engine service; review the existing service before promoting).
+
+## Camp registration
+
+The secure `/register` route hosts the phone form. Scan a new QR from Camp
+Settings → Support → Registration. The link fragment is removed
+before submission. Only the Camp backend can issue and consume a registration
+code. Deploy that service with the registration endpoints alongside this
+site. The `#preview=camp` fragment opens a disabled preview for layout tests.
