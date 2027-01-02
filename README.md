@@ -69,3 +69,8 @@ Settings → Support → Registration. The link fragment is removed
 before submission. Only the Camp backend can issue and consume a registration
 code. Deploy that service with the registration endpoints alongside this
 site. The `#preview=camp` fragment opens a disabled preview for layout tests.
+
+A registered device offers **Update registration**. The form asks for the
+current email before saving new details. It never fetches stored contact
+details. An incorrect email invalidates that code. Reopen Registration on
+Camp to try again. Blank optional text fields preserve the saved values.

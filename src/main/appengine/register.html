@@ -15,7 +15,7 @@
 <header><a href="/"><img src="/assets/incq-footer-logo.png" width="118" alt="INCQ"></a></header>
 <main>
 <section>
-<p class="eyebrow">INCQ CAMP</p>
+<p class="eyebrow">Device type · INCQ Camp</p>
 <h1>Register your device</h1>
 <p id="device"></p>
 <p id="status" role="status" tabindex="-1">Open Settings → Support → Registration on your Camp device and scan the QR code.</p>
@@ -23,6 +23,7 @@
 </section>
 <form hidden method="post">
 <fieldset><legend>Contact information</legend>
+<label id="previous" class="wide" hidden>Current registered email<input name="previousEmail" type="email" autocomplete="off" maxlength="254" disabled></label>
 <label>First name<input name="firstName" autocomplete="given-name" required maxlength="120"></label>
 <label>Last name<input name="lastName" autocomplete="family-name" required maxlength="120"></label>
 <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
